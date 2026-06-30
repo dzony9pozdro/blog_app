@@ -1,0 +1,21 @@
+<div class="max-w-7xl mx-auto p-8">
+  <h1 class="text-3xl font-bold mb-6">Posts</h1>
+
+  <% if @posts.empty? %>
+    <p>No posts yet.</p>
+  <% else %>
+    <ul class="space-y-4">
+      <% @posts.each do |post| %>
+        <li class="border p-4">
+          <h2 class="text-lg font-semibold">
+            <%= link_to post.title, post, class: "hover:underline" %>
+          </h2>
+          <p><%= post.body %></p>
+          <p class="text-sm text-gray-500">
+            <%= post.created_at.strftime("%b %-d, %Y") %>
+          </p>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>
